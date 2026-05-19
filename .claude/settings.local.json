@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo *)",
+      "WebSearch",
+      "Bash(bun *)",
+      "Bash(git clone *)",
+      "Bash(git config *)",
+      "Bash(ssh -T git@github.com)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(nslookup github.com)",
+      "Bash(ssh-keyscan github.com)",
+      "Bash(git --version)",
+      "Bash(timeout 3 bash -c 'echo > /dev/tcp/github.com/22 && echo \"Port 22 \\(SSH\\): 可达\" || echo \"Port 22 \\(SSH\\): 不可达\"')",
+      "Bash(timeout 3 bash -c 'echo > /dev/tcp/github.com/443 && echo \"Port 443 \\(HTTPS\\): 可达\" || echo \"Port 443 \\(HTTPS\\): 不可达\"')",
+      "Bash(npm install *)",
+      "Bash(export PATH=\"$HOME/.bun/bin:$PATH\")",
+      "Bash(./setup)",
+      "Bash(claude plugin *)"
+    ]
+  }
+}

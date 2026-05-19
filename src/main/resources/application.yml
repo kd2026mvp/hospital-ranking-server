@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 排名配置
+ranking:
+  refresh-cron: "0 0 * * * ?"
+  strongest-threshold: 90
+  strongest-top-n: 5
+
+# 爬虫配置
+spider:
+  type: real  # mock | real，默认mock安全回退
+  # 复旦版中国医院排行榜数据源（Discuz论坛打印视图，可解析）
+  base-url: https://www.zyqjg.com/forum.php?action=printable&mod=viewthread&tid=5390
+  request-delay: 3000
+  user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  connect-timeout: 10000
+  skip-if-unchanged: true
+  name-match-threshold: 3
+  hospital-aliases:
+    - crawledName: "北京协和医院"
+      db-short-name: "协和医院"
+    - crawledName: "中国人民解放军总医院"
+      db-short-name: "301医院"
+    - crawledName: "北京大学第一医院"
+      db-short-name: "北大医院"
+    - crawledName: "北京大学人民医院"
+      db-short-name: "人民医院"
+    - crawledName: "北京积水潭医院"
+      db-short-name: "积水潭"
+    - crawledName: "中国医学科学院阜外医院"
+      db-short-name: "阜外医院"
+    - crawledName: "首都医科大学附属北京同仁医院"
+      db-short-name: "同仁医院"
+    - crawledName: "首都医科大学附属北京天坛医院"
+      db-short-name: "天坛医院"
+    - crawledName: "首都医科大学附属北京安贞医院"
+      db-short-name: "安贞医院"
+    - crawledName: "首都医科大学附属北京儿童医院"
+      db-short-name: "儿童医院"
+    - crawledName: "北京医院"
+      db-short-name: "北京医院"
+    - crawledName: "中日友好医院"
+      db-short-name: "中日医院"
+    - crawledName: "北京大学第三医院"
+      db-short-name: "北医三院"
+    - crawledName: "中国医学科学院肿瘤医院"
+      db-short-name: "肿瘤医院"
+    - crawledName: "首都医科大学附属北京朝阳医院"
+      db-short-name: "朝阳医院"
+
+# Knife4j 配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

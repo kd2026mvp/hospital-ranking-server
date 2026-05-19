@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      url: jdbc:mysql://localhost:3306/hospital_ranking?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      # 自动建表（首次启动时启用）
+      initialization-mode: always
+      # schema 脚本
+      init:
+        schema-locations: classpath:db/schema.sql
+        mode: never
+
+  # 首次启动后改为 update，或使用 JPA 的 ddl-auto
+  sql:
+    init:
+      mode: never
